@@ -1,0 +1,17 @@
+{
+  "_comment": "Hand-maintained team facts the APIs don't provide. Keys are Jolpica constructorIds. Update once per season (or when a principal changes). 'aliases' lets one entry cover renamed IDs. 'color' wins over the OpenF1 team colour.",
+  "season": 2026,
+  "teams": {
+    "mclaren":      { "short": "McLaren",       "chassis": "MCL40",     "power_unit": "Mercedes",         "principal": "Andrea Stella",     "base": "Woking, UK",              "color": "#FF8000", "news_keywords": ["McLaren"] },
+    "ferrari":      { "short": "Ferrari",       "chassis": "SF-26",     "power_unit": "Ferrari",          "principal": "Frédéric Vasseur",  "base": "Maranello, Italy",        "color": "#E8002D", "news_keywords": ["Ferrari"] },
+    "red_bull":     { "short": "Red Bull",      "chassis": "RB22",      "power_unit": "Red Bull Ford",    "principal": "Laurent Mekies",    "base": "Milton Keynes, UK",       "color": "#3671C6", "news_keywords": ["Red Bull"] },
+    "mercedes":     { "short": "Mercedes",      "chassis": "W17",       "power_unit": "Mercedes",         "principal": "Toto Wolff",        "base": "Brackley, UK",            "color": "#27F4D2", "news_keywords": ["Mercedes"] },
+    "aston_martin": { "short": "Aston Martin",  "chassis": "AMR26",     "power_unit": "Honda",            "principal": "Adrian Newey",      "base": "Silverstone, UK",         "color": "#229971", "news_keywords": ["Aston Martin"] },
+    "alpine":       { "short": "Alpine",        "chassis": "A526",      "power_unit": "Mercedes",         "principal": "Flavio Briatore (exec. advisor)", "base": "Enstone, UK", "color": "#FF87BC", "news_keywords": ["Alpine"] },
+    "williams":     { "short": "Williams",      "chassis": "FW48",      "power_unit": "Mercedes",         "principal": "James Vowles",      "base": "Grove, UK",               "color": "#64C4FF", "news_keywords": ["Williams"] },
+    "rb":           { "short": "Racing Bulls",  "chassis": "VCARB 03",  "power_unit": "Red Bull Ford",    "principal": "Alan Permane",      "base": "Faenza, Italy",           "color": "#6692FF", "news_keywords": ["Racing Bulls", "VCARB"], "aliases": ["racing_bulls", "alphatauri"] },
+    "haas":         { "short": "Haas",          "chassis": "VF-26",     "power_unit": "Ferrari",          "principal": "Ayao Komatsu",      "base": "Kannapolis, USA",         "color": "#B6BABD", "news_keywords": ["Haas"] },
+    "audi":         { "short": "Audi",          "chassis": "R26",       "power_unit": "Audi",             "principal": "Jonathan Wheatley", "base": "Hinwil, Switzerland",     "color": "#F50537", "news_keywords": ["Audi", "Sauber"], "aliases": ["sauber", "kick_sauber"] },
+    "cadillac":     { "short": "Cadillac",      "chassis": null,        "power_unit": "Ferrari",          "principal": "Graeme Lowdon",     "base": "Silverstone, UK / Indiana, USA", "color": "#C0C0C0", "news_keywords": ["Cadillac"] }
+  }
+}

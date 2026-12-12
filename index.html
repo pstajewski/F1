@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paddock Hub</title>
+  <meta name="description" content="Unofficial Formula 1 fan hub: live countdown, results, tyre strategy, pace charts, standings and news — auto-updated.">
+  <meta name="theme-color" content="#0b0c10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e10600'/%3E%3Cpath d='M7 22 L15 10 H25 L23 13 H17 L15.5 15.5 H21 L19 18.5 H13.5 L11.5 22Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" data-site-title>Paddock Hub</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="home">Paddock</a>
+        <a href="#/calendar" data-nav="calendar">Calendar</a>
+        <a href="#/drivers" data-nav="drivers">Drivers</a>
+        <a href="#/teams" data-nav="teams">Teams</a>
+        <a href="#/news" data-nav="news">News</a>
+      </nav>
+      <div class="updated" id="updated" title="Data refresh time"></div>
+    </div>
+    <div class="ticker" id="ticker" hidden aria-live="polite"></div>
+  </header>
+
+  <main id="view" class="wrap" tabindex="-1">
+    <div class="loading"><span class="spinner"></span> Loading paddock data…</div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>
+      Unofficial fan site — not associated with Formula 1 companies, the FIA or any team.
+      Data: <a href="https://github.com/jolpica/jolpica-f1" rel="noopener">Jolpica F1</a>,
+      <a href="https://openf1.org" rel="noopener">OpenF1</a>,
+      <a href="https://open-meteo.com" rel="noopener">Open-Meteo</a>;
+      headlines link to their publishers. Times shown in <span data-tz></span>.
+    </p>
+  </footer>
+</body>
+</html>

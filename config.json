@@ -1,0 +1,42 @@
+{
+  "season": "auto",
+  "site": {
+    "title": "Paddock Hub",
+    "tagline": "Unofficial F1 fan hub — results, strategy, schedule and news, auto-updated."
+  },
+  "apis": {
+    "jolpica": "https://api.jolpi.ca/ergast/f1",
+    "openf1": "https://api.openf1.org/v1",
+    "open_meteo": "https://api.open-meteo.com/v1/forecast"
+  },
+  "rate_limits": {
+    "jolpica_min_interval_s": 0.35,
+    "jolpica_budget_per_run": 180,
+    "openf1_min_interval_s": 2.2,
+    "openf1_budget_per_run": 80
+  },
+  "schedule": {
+    "weekend_days_before_first_session": 1,
+    "weekend_days_after_race": 1,
+    "refetch_completed_race_hours": 72,
+    "track_history_years": 3
+  },
+  "news": {
+    "feeds": [
+      { "name": "Formula1.com", "url": "https://www.formula1.com/en/latest/all.xml" },
+      { "name": "Autosport", "url": "https://www.autosport.com/rss/f1/news/" },
+      { "name": "Motorsport.com", "url": "https://www.motorsport.com/rss/f1/news/" },
+      { "name": "The Race", "url": "https://www.the-race.com/category/formula-1/feed/" },
+      { "name": "RaceFans", "url": "https://www.racefans.net/feed/" }
+    ],
+    "max_items": 150,
+    "max_age_days": 14,
+    "items_per_feed": 40,
+    "breaking_window_hours": 3,
+    "breaking_keywords": ["Breaking", "Official", "Confirmed", "Penalty", "Disqualified", "Signs", "Leaves"],
+    "categories": {
+      "technical": ["upgrade", "floor", "wing", "aero", "aerodynamic", "power unit", "engine", "sidepod", "chassis", "technical", "regulation", "regulations", "gearbox", "tyre", "tyres", "Pirelli", "wind tunnel", "CFD", "active aero", "battery", "ERS"],
+      "driver_market": ["signs", "signed", "contract", "seat", "leaves", "joins", "replace", "replaces", "line-up", "lineup", "reserve driver", "rookie", "extension", "move to", "deal", "driver market", "academy", "test driver"]
+    }
+  }
+}
