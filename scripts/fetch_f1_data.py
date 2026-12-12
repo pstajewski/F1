@@ -540,7 +540,7 @@ def build_round(season: int, race: dict, of1_sessions: list[dict]) -> dict | Non
             w = openf1("weather", {"session_key": sk}, ttl=ttl)
             if w:
                 def rng(k):
-                    vals = [to_float(x.get(k)) for x in w if to_float(x.get(k)) is not None]
+                    vals = [to_float(x.get(k)) for x in w if to_float(x.get(k))]  # 0 = sensor dropout
                     return [round(min(vals), 1), round(max(vals), 1)] if vals else None
                 out["weather"] = {
                     "air_c": rng("air_temperature"),
