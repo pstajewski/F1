@@ -10,7 +10,7 @@
     "open_meteo": "https://api.open-meteo.com/v1/forecast"
   },
   "rate_limits": {
-    "jolpica_min_interval_s": 0.35,
+    "jolpica_min_interval_s": 1.0,
     "jolpica_budget_per_run": 180,
     "openf1_min_interval_s": 2.2,
     "openf1_budget_per_run": 80
