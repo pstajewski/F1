@@ -777,8 +777,29 @@ def entry_image(e) -> str | None:
     for enc in e.get("enclosures", []) or []:
         if str(enc.get("type", "")).startswith("image") and enc.get("href"):
             return enc["href"]
-    m = re.search(r'<img[^>]+src="([^"]+)"', e.get("summary", "") or "")
+    html_bits = (e.get("summary", "") or "") + "".join(c.get("value", "") for c in (e.get("content") or []))
+    m = re.search(r'<img[^>]+src="(https?://[^"]+)"', html_bits)
     return m.group(1) if m else None
+
+
+OG_RE = re.compile(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)(?::src)?["\'][^>]*>', re.I)
+CONTENT_RE = re.compile(r'content=["\']([^"\']+)["\']', re.I)
+
+
+def page_image(session: requests.Session, url: str) -> str | None:
+    """Fallback for feeds without images: the article's social preview image (og:image)."""
+    try:
+        r = session.get(url, timeout=10, headers={"Accept": "text/html"})
+        if r.status_code >= 400:
+            return None
+        head = r.text[:200_000]
+    except Exception:  # noqa: BLE001
+        return None
+    for tag in OG_RE.findall(head):
+        m = CONTENT_RE.search(tag)
+        if m and m.group(1).startswith("http"):
+            return html.unescape(m.group(1))
+    return None
 
 
 def fetch_news() -> dict:
@@ -823,13 +844,26 @@ def fetch_news() -> dict:
                 "source": feed["name"],
                 "published": published_iso,
                 "summary": summary,
-                "image": entry_image(e),
+                "image": entry_image(e) or (old or {}).get("image"),
+                "image_checked": (old or {}).get("image_checked", False),
             }
             n += 1
         feed_status.append({"name": feed["name"], "ok": True, "items": n})
         log(f"  · {feed['name']}: {n} items")
 
     cutoff = NOW - dt.timedelta(days=cfg["max_age_days"])
+    lookups = 0
+    for it in sorted(items.values(), key=lambda i: i["published"], reverse=True):
+        if it.get("image") or it.get("image_checked") or (parse_iso(it["published"]) or NOW) < cutoff:
+            continue
+        if lookups >= cfg.get("image_lookups_per_run", 40):
+            break
+        lookups += 1
+        it["image"] = page_image(session, it["link"])
+        it["image_checked"] = True
+        time.sleep(0.3)
+    if lookups:
+        log(f"  · looked up {lookups} article preview images")
     seen_titles, out = set(), []
     for it in sorted(items.values(), key=lambda i: i["published"], reverse=True):
         pub = parse_iso(it["published"]) or NOW

@@ -32,6 +32,7 @@
     "max_items": 150,
     "max_age_days": 14,
     "items_per_feed": 40,
+    "image_lookups_per_run": 40,
     "breaking_window_hours": 3,
     "breaking_keywords": ["Breaking", "Official", "Confirmed", "Penalty", "Disqualified", "Signs", "Leaves"],
     "categories": {
