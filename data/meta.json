@@ -3,12 +3,12 @@
  "next_race": null,
  "is_race_weekend": false,
  "last_completed_round": 23,
- "generated_at": "2026-12-17T22:44:11Z",
- "mode": "full",
+ "generated_at": "2026-12-18T04:54:06Z",
+ "mode": "news",
  "api_calls": {
   "jolpica": 0,
   "openf1": 0
  },
- "data_version": "2026-12-17T22:44:11Z",
- "updated_at": "2026-12-17T22:44:11Z"
+ "data_version": "2026-12-18T04:54:06Z",
+ "updated_at": "2026-12-18T04:54:06Z"
 }
